@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    z-index:2;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+h2{
+    margin-bottom:25px;
+}
+
+button{
+    display:block;
+    width:220px;
+    margin:12px auto;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:white;
+    color:black;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#mensagem{
+    display:none;
+    animation:fade .8s;
+}
+
+#mensagem h1{
+    margin-bottom:20px;
+}
+
+#final{
+    font-size:60px;
+    margin-top:35px;
+    font-weight:bold;
+}
+
+.coracao{
+    position:absolute;
+    top:-30px;
+    font-size:24px;
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="inicio">
+
+<h1>Oi Jucielly</h1>
+
+<h2>Com quem você vai casar?</h2>
+
+<button onclick="mostrarMensagem()">Emannuel</button>
+
+<button onclick="mostrarMensagem()">Pp</button>
+
+<button onclick="mostrarMensagem()">Pimba</button>
+
+</div>
+
+<div id="mensagem">
+
+<h1>Eu te amo, ta ❤️</h1>
+
+<div id="final">67</div>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrarMensagem(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("mensagem").style.display="block";
+}
+
+function criarCoracao(){
+
+    const c=document.createElement("div");
+
+    c.className="coracao";
+
+    c.innerHTML=Math.random()>0.5?"🤍":"🖤";
+
+    c.style.left=Math.random()*100+"vw";
+
+    c.style.fontSize=(18+Math.random()*20)+"px";
+
+    c.style.animationDuration=(4+Math.random()*3)+"s";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },7000);
+
+}
+
+setInterval(criarCoracao,180);
+
+</script>
+
+</body>
+</html>
